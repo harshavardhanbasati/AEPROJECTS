@@ -201,7 +201,7 @@ export function ContactPage() {
 
   return (
     <>
-      <PageHero title="Contact Us" lead={`“${COMPANY.slogan}”`} image="/images/brochure/automation.webp" />
+      <PageHero title="Contact Us" lead={`“${COMPANY.slogan}”`} image="/images/photos/automation.webp" />
 
       <section className="section">
         <div className="container contact-layout">

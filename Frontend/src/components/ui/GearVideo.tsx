@@ -109,6 +109,18 @@ export function GearVideo() {
               </svg>
             ))}
             <svg className="gear-video__gear" viewBox="0 0 600 600">
+              <defs>
+                <linearGradient id="gear-face" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#3a4cc0" />
+                  <stop offset="0.5" stopColor="#1b2d78" />
+                  <stop offset="1" stopColor="#0d1b45" />
+                </linearGradient>
+                <linearGradient id="gear-rim" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#ffe36e" />
+                  <stop offset="0.55" stopColor="#f5ce0a" />
+                  <stop offset="1" stopColor="#ff9f1c" />
+                </linearGradient>
+              </defs>
               <path d={GEAR_D} fillRule="evenodd" />
               <circle cx="300" cy="300" r="247" className="gear-video__rim" />
             </svg>

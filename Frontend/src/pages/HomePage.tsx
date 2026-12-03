@@ -144,7 +144,7 @@ export function HomePage() {
           <div className="analyzer-preview">
             <Reveal className="analyzer-preview__media">
               <img
-                src="/images/brochure/online-plant.webp"
+                src="/images/photos/online-plant.webp"
                 alt="Water treatment and power plant installation with online analyzer panels"
                 loading="lazy"
               />

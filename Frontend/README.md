@@ -22,7 +22,7 @@ Without it, the form prepares an email to sales@aeprojects.in instead.
 | `src/components/motion/` | `Reveal` (scroll reveal with a slight 3D fold) and `Tilt3D` (pointer-following 3D tilt) |
 | `src/components/ui/GearVideo.tsx` | Home hero: looping video inside a layered 3D gear |
 | `public/brand/` | Logo SVGs rebuilt from the brochure, link-preview image, app icon |
-| `public/images/brochure/` | Photographs cropped from the brochure |
+| `public/images/photos/` | AI-generated illustrative photographs (see DECISIONS.md) |
 | `public/media/` | Hero video loop (WebM + MP4) and poster |
 
 ## Motion
