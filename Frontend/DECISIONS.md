@@ -19,6 +19,11 @@ This document records factual confirmations pending before final production laun
 - **We Deal In:** Brands are shown as plain text names, not logos, until permission to display manufacturer logos is confirmed.
 - **Motion:** `motion` library + CSS 3D: layered 3D gear with recessed hero video, pointer tilt on cards, 3D scroll reveals. Disabled for reduced-motion users; no WebGL dependency.
 
+## 1b. Gradient Refresh and New Imagery (December 2026)
+- **Imagery:** the brochure photographs (re-photographed print) were too low quality. They are replaced by AI-generated illustrative photographs in `public/images/photos/` (no people, text or brand names). They are representative, not the company's own installations; swap in real project photos when available.
+- **Hero video:** rebuilt from six of the new images (720x720, 19 s, WebM + MP4, poster).
+- **Look:** brand navy and yellow kept, but set as gradients: navy-to-indigo hero, sections and footer; yellow-to-amber buttons and accents; gradient-filled headings with a short accent bar replace the flat yellow banner bands; glass chips replace the vertical photo labels; 18px radii and softer shadows. Motion is unchanged and still respects reduced-motion preferences.
+
 ## 2. Content Pending Company Confirmation (`CONTENT REQUIRED`)
 
 Before production launch on `aeprojects.in`, the company must confirm:

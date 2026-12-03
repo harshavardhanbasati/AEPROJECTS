@@ -16,7 +16,7 @@ export function TurnkeyProjectsPage() {
       <PageHero
         title="Turnkey Projects"
         lead="Complete Laboratory Setup · Mobile Laboratory · Automation Works · SWAS Systems · Quality Analysis Systems"
-        image="/images/brochure/lab-setup.webp"
+        image="/images/photos/lab-setup.webp"
       />
 
       {TURNKEY_PROJECTS.map((project, index) => (

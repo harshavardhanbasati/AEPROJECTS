@@ -11,7 +11,7 @@ export function AboutPage() {
 
   return (
     <>
-      <PageHero title="About Us" lead={ABOUT.intro} image="/images/brochure/power.webp" />
+      <PageHero title="About Us" lead={ABOUT.intro} image="/images/photos/power.webp" />
 
       <section className="section" aria-labelledby="about-services">
         <div className="container split">
@@ -35,7 +35,7 @@ export function AboutPage() {
       <section className="section section--tint" aria-labelledby="about-team">
         <div className="container split split--media">
           <Reveal className="framed-photo">
-            <img src="/images/brochure/robots.webp" alt="Automated production line with robotic arms" loading="lazy" />
+            <img src="/images/photos/robots.webp" alt="Automated production line with robotic arms" loading="lazy" />
           </Reveal>
           <Reveal delay={0.1}>
             <BannerTitle id="about-team">Experienced Team</BannerTitle>

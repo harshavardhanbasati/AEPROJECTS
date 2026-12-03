@@ -9,8 +9,8 @@ interface BannerTitleProps {
 }
 
 /**
- * The brochure's signature heading: navy uppercase type on a yellow band.
- * The band wipes in from the left the first time it scrolls into view.
+ * Section heading: a short yellow-to-amber accent bar over gradient-filled
+ * type. The bar draws in from the left the first time it scrolls into view.
  */
 export function BannerTitle({ children, as = 'h2', id, className = '' }: BannerTitleProps) {
   const Heading = as;
@@ -29,7 +29,7 @@ export function BannerTitle({ children, as = 'h2', id, className = '' }: BannerT
   );
 }
 
-/** Vertical yellow label used on brochure photographs (e.g. "WATER ANALYSIS"). */
+/** Glass label laid over a photograph (e.g. "WATER ANALYSIS"). */
 export function SideTag({ children }: { children: ReactNode }) {
   return <span className="side-tag">{children}</span>;
 }

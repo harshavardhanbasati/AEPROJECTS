@@ -17,7 +17,7 @@ export function OnlineAnalyzersPage() {
       <PageHero
         title="Online Analyzers"
         lead="Online parameters and sensors by application and plant."
-        image="/images/brochure/online-plant.webp"
+        image="/images/photos/online-plant.webp"
       />
 
       <section className="section" aria-labelledby="analyzer-table-title">

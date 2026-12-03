@@ -74,7 +74,7 @@ export const EQUIPMENT_CATEGORIES: EquipmentCategory[] = [
   {
     id: 'water-analysis',
     title: 'Water Analysis',
-    image: '/images/brochure/water-lab.webp',
+    image: '/images/photos/water-lab.webp',
     imageAlt: 'Water analysis laboratory bench with meters and spectrophotometers',
     items: [
       'pH Meter',
@@ -102,7 +102,7 @@ export const EQUIPMENT_CATEGORIES: EquipmentCategory[] = [
   {
     id: 'oil-analysis',
     title: 'Oil Analysis',
-    image: '/images/brochure/oil-lab.webp',
+    image: '/images/photos/oil-lab.webp',
     imageAlt: 'Oil analysis laboratory with centrifuge and analysers',
     items: [
       'Viscosity Baths',
@@ -125,7 +125,7 @@ export const EQUIPMENT_CATEGORIES: EquipmentCategory[] = [
   {
     id: 'bacteriology-lab',
     title: 'Bacteriology Lab',
-    image: '/images/brochure/bacteriology.webp',
+    image: '/images/photos/bacteriology.webp',
     imageAlt: 'Bacteriology laboratory with microscopes and culture plates',
     items: [
       'Laminar Air Flow Unit',
@@ -151,7 +151,7 @@ export const EQUIPMENT_CATEGORIES: EquipmentCategory[] = [
   {
     id: 'coal-analysis',
     title: 'Coal Analysis',
-    image: '/images/brochure/coal-lab.webp',
+    image: '/images/photos/coal-lab.webp',
     imageAlt: 'Coal sample analysis with moisture balance and muffle furnace',
     items: [
       'Proximate Analyzer',
@@ -215,33 +215,33 @@ export const TURNKEY_PROJECTS: TurnkeyProject[] = [
     id: 'complete-laboratory-setup',
     title: 'Complete Laboratory Setup',
     images: [
-      { src: '/images/brochure/lab-setup.webp', alt: 'Complete laboratory with work benches and instruments' },
-      { src: '/images/brochure/lab-instr.webp', alt: 'Analytical instruments installed on a laboratory bench' },
-      { src: '/images/brochure/lab-safety.webp', alt: 'Laboratory storage and emergency safety shower' },
+      { src: '/images/photos/lab-setup.webp', alt: 'Complete laboratory with work benches and instruments' },
+      { src: '/images/photos/lab-instr.webp', alt: 'Analytical instruments installed on a laboratory bench' },
+      { src: '/images/photos/lab-safety.webp', alt: 'Laboratory storage and emergency safety shower' },
     ],
   },
   {
     id: 'mobile-laboratory',
     title: 'Mobile Laboratory',
     images: [
-      { src: '/images/brochure/mobile-van.webp', alt: 'Mobile laboratory vehicle' },
-      { src: '/images/brochure/mobile-inside.webp', alt: 'Equipped interior of a mobile laboratory vehicle' },
+      { src: '/images/photos/mobile-van.webp', alt: 'Mobile laboratory vehicle' },
+      { src: '/images/photos/mobile-inside.webp', alt: 'Equipped interior of a mobile laboratory vehicle' },
     ],
   },
   {
     id: 'automation-works',
     title: 'Automation Works',
-    images: [{ src: '/images/brochure/automation.webp', alt: 'Control room, automation panel and automated production line' }],
+    images: [{ src: '/images/photos/automation.webp', alt: 'Control room, automation panel and automated production line' }],
   },
   {
     id: 'swas-systems',
     title: 'SWAS Systems',
-    images: [{ src: '/images/brochure/swas.webp', alt: 'Steam and water analysis system (SWAS) panel' }],
+    images: [{ src: '/images/photos/swas.webp', alt: 'Steam and water analysis system (SWAS) panel' }],
   },
   {
     id: 'quality-analysis-systems',
     title: 'Quality Analysis Systems',
-    images: [{ src: '/images/brochure/qas.webp', alt: 'Online quality analysis system panels at a power plant' }],
+    images: [{ src: '/images/photos/qas.webp', alt: 'Online quality analysis system panels at a power plant' }],
   },
 ];
 

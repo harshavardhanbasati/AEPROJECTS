@@ -18,7 +18,7 @@ export function LaboratoryEquipmentPage() {
       <PageHero
         title="Laboratory Equipment"
         lead="Water Analysis · Oil Analysis · Bacteriology Lab · Coal Analysis"
-        image="/images/brochure/lab-instr.webp"
+        image="/images/photos/lab-instr.webp"
       />
 
       <nav className="chip-nav" aria-label="Equipment categories">
