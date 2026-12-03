@@ -24,6 +24,9 @@ This document records factual confirmations pending before final production laun
 - **Hero video:** rebuilt from six of the new images (720x720, 19 s, WebM + MP4, poster).
 - **Look:** brand navy and yellow kept, but set as gradients: navy-to-indigo hero, sections and footer; yellow-to-amber buttons and accents; gradient-filled headings with a short accent bar replace the flat yellow banner bands; glass chips replace the vertical photo labels; 18px radii and softer shadows. Motion is unchanged and still respects reduced-motion preferences.
 
+- **Logo:** replaced with the client-supplied logo (gear + A/S monogram), traced to SVG with yellow-to-amber and navy gradients. A colour smear at the bottom-right of the supplied image was cleaned up during tracing. Favicon, touch icon and share image regenerated.
+- **Contact section:** the full "Contact Us" office section now appears only on the home page and the Contact page; other pages rely on the header button and footer contacts.
+
 ## 2. Content Pending Company Confirmation (`CONTENT REQUIRED`)
 
 Before production launch on `aeprojects.in`, the company must confirm:

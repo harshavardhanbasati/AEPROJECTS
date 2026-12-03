@@ -1,6 +1,5 @@
 import { Reveal, RevealGroup, RevealItem } from '../components/motion/Reveal';
 import { BannerTitle } from '../components/ui/BannerTitle';
-import { ContactBand } from '../components/ui/ContactBand';
 import { PageHero } from '../components/ui/PageHero';
 import { DISCIPLINES, PROJECT_SECTORS, TURNKEY_PROJECTS } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -59,7 +58,6 @@ export function TurnkeyProjectsPage() {
         </div>
       </section>
 
-      <ContactBand />
     </>
   );
 }
