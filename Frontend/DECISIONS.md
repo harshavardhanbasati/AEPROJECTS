@@ -9,6 +9,16 @@ This document records factual confirmations pending before final production laun
 - **Contact / Enquiry Flow:** No backend or database is included in the initial static release. The contact page provides verified-pending `mailto:` and `tel:` links alongside an enquiry composer that prepares a structured email draft (`mailto:sales@aeprojects.in`) or clipboard summary, without displaying a fake server submission success state.
 - **Asset Preparation:** The four approved illustrative visuals from the supplied contact sheet (`hero-industrial-laboratory.webp`, `laboratory-equipment.webp`, `engineering-team.webp`, `laboratory-overview.webp`) were restored to high-resolution `.webp` files in `public/images/` preserving original composition. A brochure-derived vector SVG mark (`public/brand/abhyshiv-logo.svg`) serves as the initial logo asset until the company provides its original vector/high-resolution logo file.
 
+## 1a. Brochure Rebuild (December 2026)
+
+- **Source of truth:** All website text now comes from the company brochure (`company_details.pdf`, 9 pages) and lives in `src/data/site.ts`. Content from the earlier version that was not in the brochure (solution scopes, process steps, project descriptions) was removed.
+- **Structure follows the brochure:** Home (cover + We Deal In), About Us, Laboratory Equipment (Water, Oil, Bacteriology, Coal), Online Analyzers, Turnkey Projects, Contact Us. Old URLs `/products`, `/solutions`, `/projects` redirect to the new pages.
+- **Logo:** Rebuilt as vector SVG from the brochure logo (yellow A/S over a 10-tooth navy gear, Montserrat wordmark). The previous prototype mark did not match the brochure and was replaced.
+- **Images:** Photographs were cropped from the brochure, trimmed of page bars and generator watermarks, and tone-corrected. They come from a photo of the printed brochure, so original digital files would be sharper.
+- **Copy edits:** Only spelling/grammar fixes (e.g. "Viscocity" to "Viscosity", "Chromotography" to "Chromatography", "Equipments" to "Equipment").
+- **We Deal In:** Brands are shown as plain text names, not logos, until permission to display manufacturer logos is confirmed.
+- **Motion:** `motion` library + CSS 3D: layered 3D gear with recessed hero video, pointer tilt on cards, 3D scroll reveals. Disabled for reduced-motion users; no WebGL dependency.
+
 ## 2. Content Pending Company Confirmation (`CONTENT REQUIRED`)
 
 Before production launch on `aeprojects.in`, the company must confirm:
