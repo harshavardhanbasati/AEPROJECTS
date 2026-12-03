@@ -2,7 +2,6 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Reveal, RevealGroup, RevealItem } from '../components/motion/Reveal';
 import { SideTag } from '../components/ui/BannerTitle';
-import { ContactBand } from '../components/ui/ContactBand';
 import { PageHero } from '../components/ui/PageHero';
 import { EQUIPMENT_CATEGORIES } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -66,7 +65,6 @@ export function LaboratoryEquipmentPage() {
         </section>
       ))}
 
-      <ContactBand />
     </>
   );
 }

@@ -1,7 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Reveal, RevealGroup, RevealItem } from '../components/motion/Reveal';
 import { Button } from '../components/ui/Button';
-import { ContactBand } from '../components/ui/ContactBand';
 import { PageHero } from '../components/ui/PageHero';
 import { ONLINE_ANALYZERS } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -50,7 +49,6 @@ export function OnlineAnalyzersPage() {
         </div>
       </section>
 
-      <ContactBand />
     </>
   );
 }

@@ -1,7 +1,6 @@
 import { Eye, Target } from 'lucide-react';
 import { Reveal, RevealGroup, RevealItem } from '../components/motion/Reveal';
 import { BannerTitle } from '../components/ui/BannerTitle';
-import { ContactBand } from '../components/ui/ContactBand';
 import { PageHero } from '../components/ui/PageHero';
 import { ABOUT, CORE_COMPETENCIES, SERVICE_STAGES } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -75,7 +74,6 @@ export function AboutPage() {
         </div>
       </section>
 
-      <ContactBand />
     </>
   );
 }
