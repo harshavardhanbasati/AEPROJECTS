@@ -20,10 +20,9 @@ Without it, the form prepares an email to sales@aeprojects.in instead.
 | `src/data/site.ts` | All website text, lists, offices and enquiry categories (from the brochure) |
 | `src/pages/` | Home, About Us, Laboratory Equipment, Online Analyzers, Turnkey Projects, Contact Us, 404 |
 | `src/components/motion/` | `Reveal` (scroll reveal with a slight 3D fold) and `Tilt3D` (pointer-following 3D tilt) |
-| `src/components/ui/GearVideo.tsx` | Home hero: looping video inside a layered 3D gear |
+| `src/components/ui/HeroGear.tsx` | Home hero: full-resolution photos crossfading inside the turning logo gear |
 | `public/brand/` | Logo SVGs rebuilt from the brochure, link-preview image, app icon |
 | `public/images/photos/` | AI-generated illustrative photographs (see DECISIONS.md) |
-| `public/media/` | Hero video loop (WebM + MP4) and poster |
 
 ## Motion
 

@@ -6,7 +6,7 @@
 - **Routes:** `/`, `/about`, `/laboratory-equipment`, `/online-analyzers`, `/turnkey-projects`, `/contact` (old `/products`, `/solutions`, `/projects` redirect)
 - **Content:** `src/data/site.ts` — every piece of website text, taken from the company brochure
 - **Brand assets:** `public/brand/` (logo SVGs, `og-image.png`, `apple-touch-icon.png`), `public/favicon.svg`
-- **Images and video:** `public/images/photos/*.webp`, `public/media/hero-loop.{webm,mp4}`, `public/media/hero-poster.jpg`
+- **Images and video:** `public/images/photos/*.webp` (the home hero cycles six of these; list in `src/components/ui/HeroGear.tsx`)
 
 ## 2. Local Commands
 
