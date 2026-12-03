@@ -5,15 +5,19 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 
 class AreaOfInterest(str, Enum):
-    """Approved enquiry areas of interest."""
+    """Enquiry categories from the company brochure.
 
-    INSTRUMENTATION_CALIBRATION = 'Instrumentation & Calibration'
+    Must match ENQUIRY_INTERESTS in Frontend/src/data/site.ts.
+    """
+
+    INSTRUMENTATION_CALIBRATION = 'Industrial Instrumentation & Calibration'
     PROCESS_AUTOMATION = 'Process & Factory Automation'
-    ELECTRICAL_POWER = 'Electrical & Power Systems'
-    TURNKEY_LABORATORY = 'Turnkey Laboratory Solutions'
+    ELECTRICAL_POWER = 'Electrical Installations, Power Systems & Fabrication Works'
+    TURNKEY_LABORATORY = 'Turnkey Laboratory Setup & Equipment Integration'
     LABORATORY_EQUIPMENT = 'Laboratory Equipment'
-    ONLINE_ANALYZERS = 'Online Analyzers & Monitoring'
-    AMC_SERVICE = 'AMC & Service Support'
+    ONLINE_ANALYZERS = 'Online Analyzers'
+    AMC_SERVICE = 'Annual Maintenance Contracts (AMC) & Service Support'
+    CUSTOMIZED_ENGINEERING = 'Customized Engineering Solutions'
     OTHER = 'Other'
 
 

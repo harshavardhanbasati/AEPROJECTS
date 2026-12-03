@@ -2,19 +2,11 @@
 
 ## 1. Repository Overview
 
-- **Stack:** React 19, TypeScript, Vite 8, `react-router-dom`, `lucide-react`
-- **Routes:** `/`, `/about`, `/solutions`, `/products`, `/projects`, `/contact`
-- **Data Modules:**
-  - `src/data/company.ts` — Company identity, overview, mission, vision, regional contact numbers, and `mailto:` builder
-  - `src/data/navigation.ts` — Header/footer primary links
-  - `src/data/solutions.ts` — Core capabilities, solution scopes, working process, and project capability areas
-  - `src/data/productCategories.ts` — Six equipment categories and online analyzer application matrix
-- **Visual Assets:**
-  - `public/images/hero-industrial-laboratory.webp`
-  - `public/images/laboratory-equipment.webp`
-  - `public/images/engineering-team.webp`
-  - `public/images/laboratory-overview.webp`
-  - `public/brand/abhyshiv-logo.svg`, `public/brand/abhyshiv-logo-light.svg`, `public/favicon.svg`
+- **Stack:** React 19, TypeScript, Vite 8, `react-router-dom`, `motion`, `lucide-react`, self-hosted Montserrat (`@fontsource/montserrat`)
+- **Routes:** `/`, `/about`, `/laboratory-equipment`, `/online-analyzers`, `/turnkey-projects`, `/contact` (old `/products`, `/solutions`, `/projects` redirect)
+- **Content:** `src/data/site.ts` — every piece of website text, taken from the company brochure
+- **Brand assets:** `public/brand/` (logo SVGs, `og-image.png`, `apple-touch-icon.png`), `public/favicon.svg`
+- **Images and video:** `public/images/brochure/*.webp`, `public/media/hero-loop.{webm,mp4}`, `public/media/hero-poster.jpg`
 
 ## 2. Local Commands
 
@@ -30,8 +22,8 @@ npm run preview
 
 Before connecting `aeprojects.in` in production, confirm the following items tracked in `DECISIONS.md`:
 
-1. Replace `public/brand/abhyshiv-logo.svg` and `public/brand/abhyshiv-logo-light.svg` with the company's official source SVG/PNG logo files if supplied.
-2. Replace `laboratory-equipment.webp`, `engineering-team.webp`, and `laboratory-overview.webp` with the original full-resolution `.webp` assets (if higher-res source exports are available) or approved company photographs.
+1. The logo in `public/brand/` was rebuilt from the brochure. Replace it with the company's original vector logo file if one exists.
+2. Brochure photographs in `public/images/brochure/` were taken from a photo of the printed brochure; replace them with the original digital images if available.
 3. Verify `sales@aeprojects.in` and all three brochure phone numbers (`+91 94925 64321`, `+91 756 941 1114`, `+91 799 727 8343`) and location labels (`Hyderabad, TS – 500 035`, `Warangal, TS – 506 001`, `Amaravathi, AP – 522 237`).
 4. Confirm commercial role (supply, distribution, integration, servicing) for equipment categories and obtain written permission before displaying any manufacturer/brand logos.
 5. Keep illustrative imagery labeled as illustrative until approved real facility and project photographs are available.

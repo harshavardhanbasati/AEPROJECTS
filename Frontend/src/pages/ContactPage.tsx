@@ -1,51 +1,33 @@
-import { useEffect, useState, type FormEvent } from 'react';
-import { Check, Copy, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { useState, type FormEvent } from 'react';
+import { Check, Copy, Globe, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useSearchParams } from 'react-router-dom';
-import { COMPANY, OFFICE_CONTACTS, buildMailtoHref } from '../data/company';
+import { Reveal, RevealGroup, RevealItem } from '../components/motion/Reveal';
+import { PageHero } from '../components/ui/PageHero';
+import { COMPANY, ENQUIRY_INTERESTS, OFFICES, buildMailtoHref, type EnquiryInterest } from '../data/site';
+import { usePageMeta } from '../hooks/usePageMeta';
 
-const INTEREST_OPTIONS = [
-  'Instrumentation & Calibration',
-  'Process & Factory Automation',
-  'Electrical & Power Systems',
-  'Turnkey Laboratory Solutions',
-  'Laboratory Equipment',
-  'Online Analyzers & Monitoring',
-  'AMC & Service Support',
-  'Other',
-] as const;
+const API_BASE_URL = ((import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '').trim().replace(/\/+$/, '');
 
-const API_BASE_URL = (
-  (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? ''
-)
-  .trim()
-  .replace(/\/+$/, '');
-
-function resolveInitialInterest(topic: string): string {
-  if (!topic) return INTEREST_OPTIONS[0];
+function resolveInitialInterest(topic: string): EnquiryInterest {
+  const exact = ENQUIRY_INTERESTS.find((option) => option.toLowerCase() === topic.toLowerCase());
+  if (exact) return exact;
   const lower = topic.toLowerCase();
-  if (lower.includes('instrumentation')) return 'Instrumentation & Calibration';
+  if (!lower) return ENQUIRY_INTERESTS[0];
+  if (lower.includes('online') || lower.includes('swas') || lower.includes('analy')) return 'Online Analyzers';
+  if (lower.includes('turnkey') || lower.includes('mobile')) return 'Turnkey Laboratory Setup & Equipment Integration';
+  if (['lab', 'water', 'oil', 'coal', 'bacteriology'].some((k) => lower.includes(k))) return 'Laboratory Equipment';
   if (lower.includes('automation')) return 'Process & Factory Automation';
   if (lower.includes('electrical') || lower.includes('power')) {
-    return 'Electrical & Power Systems';
+    return 'Electrical Installations, Power Systems & Fabrication Works';
   }
-  if (lower.includes('turnkey')) return 'Turnkey Laboratory Solutions';
-  if (lower.includes('online') || lower.includes('swas')) {
-    return 'Online Analyzers & Monitoring';
+  if (lower.includes('instrumentation') || lower.includes('calibration')) {
+    return 'Industrial Instrumentation & Calibration';
   }
-  if (
-    lower.includes('water') ||
-    lower.includes('oil') ||
-    lower.includes('coal') ||
-    lower.includes('bacteriology') ||
-    lower.includes('lab')
-  ) {
-    return 'Laboratory Equipment';
+  if (lower.includes('amc') || lower.includes('service')) {
+    return 'Annual Maintenance Contracts (AMC) & Service Support';
   }
-  if (lower.includes('amc') || lower.includes('maintenance')) {
-    return 'AMC & Service Support';
-  }
-  const exact = INTEREST_OPTIONS.find((opt) => opt === topic);
-  return exact ?? 'Other';
+  return 'Other';
 }
 
 interface FormErrors {
@@ -57,64 +39,54 @@ interface FormErrors {
   privacyConsent?: string;
 }
 
-interface SubmissionSuccess {
-  id: string;
-  message: string;
-}
+const FIELD_MAP: Record<string, keyof FormErrors> = {
+  name: 'name',
+  company: 'company',
+  email: 'email',
+  phone: 'phone',
+  message: 'message',
+  privacy_consent: 'privacyConsent',
+};
 
 export function ContactPage() {
-  const [searchParams] = useSearchParams();
-  const initialTopic = searchParams.get('topic') ?? '';
-  const initialInterest = resolveInitialInterest(initialTopic);
+  usePageMeta(
+    'Contact Us',
+    `Contact ABHYSHIV Engineering & Projects Pvt. Ltd. in Hyderabad, Warangal and Amaravathi. Email ${COMPANY.email}.`,
+    '/contact'
+  );
 
+  const [searchParams] = useSearchParams();
   const [name, setName] = useState('');
   const [companyName, setCompanyName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [interest, setInterest] = useState(initialInterest);
-  const [message, setMessage] = useState(
-    initialTopic && initialInterest === 'Other'
-      ? `Requirement regarding: ${initialTopic}\n\n`
-      : ''
+  const [interest, setInterest] = useState<EnquiryInterest>(() =>
+    resolveInitialInterest(searchParams.get('topic') ?? '')
   );
+  const [message, setMessage] = useState('');
   const [privacyConsent, setPrivacyConsent] = useState(false);
   const [honeypot, setHoneypot] = useState('');
 
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [apiSuccess, setApiSuccess] = useState<SubmissionSuccess | null>(null);
+  const [success, setSuccess] = useState<{ id: string; message: string } | null>(null);
   const [apiError, setApiError] = useState<string | null>(null);
   const [draftReady, setDraftReady] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    document.title = `Contact | ${COMPANY.shortName} — ${COMPANY.legalName}`;
-  }, []);
-
   const validate = (): FormErrors => {
     const next: FormErrors = {};
     if (!name.trim()) next.name = 'Please enter your name.';
-    if (!API_BASE_URL && !companyName.trim()) {
-      next.company = 'Please enter your company name.';
-    }
-    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      next.email = 'Please enter a valid work email address.';
-    }
-    if (phone.trim() && !/^[0-9+\-\s()]{5,30}$/.test(phone.trim())) {
-      next.phone = 'Please enter a valid telephone number.';
-    }
-    if (message.trim().length < 10) {
-      next.message =
-        'Please describe your engineering requirement (at least 10 characters).';
-    }
-    if (API_BASE_URL && !privacyConsent) {
-      next.privacyConsent =
-        'Please confirm consent so we can process your enquiry.';
-    }
+    if (!API_BASE_URL && !companyName.trim()) next.company = 'Please enter your company name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) next.email = 'Please enter a valid email address.';
+    if (phone.trim() && !/^[0-9+\-\s()]{5,30}$/.test(phone.trim())) next.phone = 'Please enter a valid phone number.';
+    if (message.trim().length < 10) next.message = 'Please describe your requirement (at least 10 characters).';
+    if (API_BASE_URL && !privacyConsent) next.privacyConsent = 'Please confirm consent so we can respond.';
     return next;
   };
 
-  const buildEnquiryText = () =>
+  const subject = `Enquiry: ${interest}${companyName.trim() ? ` - ${companyName.trim()}` : ''}`;
+  const enquiryText = () =>
     [
       `Name: ${name.trim()}`,
       companyName.trim() ? `Company: ${companyName.trim()}` : null,
@@ -133,18 +105,16 @@ export function ContactPage() {
     const nextErrors = validate();
     setErrors(nextErrors);
     setApiError(null);
-    setApiSuccess(null);
-
+    setSuccess(null);
     if (Object.keys(nextErrors).length > 0) {
       setDraftReady(false);
       return;
     }
 
     if (!API_BASE_URL) {
-      const subject = `Enquiry: ${interest}${companyName.trim() ? ` — ${companyName.trim()}` : ''}`;
       setDraftReady(true);
       setCopied(false);
-      window.location.href = buildMailtoHref(subject, buildEnquiryText());
+      window.location.href = buildMailtoHref(subject, enquiryText());
       return;
     }
 
@@ -165,16 +135,12 @@ export function ContactPage() {
           website: honeypot || null,
         }),
       });
-
       const data = await response.json().catch(() => null);
 
       if (response.status === 201 && data?.id) {
-        setApiSuccess({
+        setSuccess({
           id: String(data.id),
-          message:
-            typeof data.message === 'string'
-              ? data.message
-              : 'Your enquiry has been received.',
+          message: typeof data.message === 'string' ? data.message : 'Your enquiry has been received.',
         });
         setName('');
         setCompanyName('');
@@ -187,33 +153,22 @@ export function ContactPage() {
 
       if (response.status === 422 && Array.isArray(data?.error?.details)) {
         const fieldErrors: FormErrors = {};
-        for (const item of data.error.details as Array<{
-          field?: string;
-          message?: string;
-        }>) {
-          if (item.field === 'name') fieldErrors.name = item.message;
-          if (item.field === 'company') fieldErrors.company = item.message;
-          if (item.field === 'email') fieldErrors.email = item.message;
-          if (item.field === 'phone') fieldErrors.phone = item.message;
-          if (item.field === 'message') fieldErrors.message = item.message;
-          if (item.field === 'privacy_consent') {
-            fieldErrors.privacyConsent = item.message;
-          }
+        for (const item of data.error.details as Array<{ field?: string; message?: string }>) {
+          const key = item.field ? FIELD_MAP[item.field] : undefined;
+          if (key) fieldErrors[key] = item.message;
         }
         setErrors(fieldErrors);
-        setApiError(
-          data?.error?.message ?? 'Please review the highlighted fields.'
-        );
+        setApiError(data?.error?.message ?? 'Please review the highlighted fields.');
         return;
       }
 
       setApiError(
         data?.error?.message ??
-          `Unable to submit your enquiry right now (HTTP ${response.status}). You can retry or email ${COMPANY.email} directly.`
+          `Unable to submit your enquiry right now (HTTP ${response.status}). Please retry or email ${COMPANY.email}.`
       );
     } catch {
       setApiError(
-        `Could not reach the enquiry service. Your entered details have been preserved—please retry or email ${COMPANY.email} directly.`
+        `Could not reach the enquiry service. Your details are preserved; please retry or email ${COMPANY.email}.`
       );
     } finally {
       setIsSubmitting(false);
@@ -224,10 +179,8 @@ export function ContactPage() {
     const nextErrors = validate();
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
-
-    const fullDraft = `To: ${COMPANY.email}\nSubject: Enquiry: ${interest}${companyName.trim() ? ` — ${companyName.trim()}` : ''}\n\n${buildEnquiryText()}`;
     try {
-      await navigator.clipboard.writeText(fullDraft);
+      await navigator.clipboard.writeText(`To: ${COMPANY.email}\nSubject: ${subject}\n\n${enquiryText()}`);
       setCopied(true);
       setDraftReady(true);
     } catch {
@@ -235,165 +188,61 @@ export function ContactPage() {
     }
   };
 
+  const fieldProps = (key: keyof FormErrors) => ({
+    'aria-invalid': Boolean(errors[key]),
+    'aria-describedby': errors[key] ? `error-${key}` : undefined,
+  });
+  const fieldError = (key: keyof FormErrors) =>
+    errors[key] ? (
+      <span id={`error-${key}`} className="form-error" role="alert">
+        {errors[key]}
+      </span>
+    ) : null;
+
   return (
     <>
-      <section className="page-banner">
-        <div className="container page-banner__inner">
-          <span className="eyebrow">Contact Us</span>
-          <h1 className="h1">Discuss your engineering or equipment requirement.</h1>
-          <p className="body-lg">
-            Reach our sales and engineering desk directly by email or phone, or
-            {API_BASE_URL
-              ? ' submit your requirement using the enquiry form below.'
-              : ' prepare an enquiry draft below.'}
-          </p>
-        </div>
-      </section>
+      <PageHero title="Contact Us" lead={`“${COMPANY.slogan}”`} image="/images/brochure/automation.webp" />
 
-      <section className="section section--warm">
-        <div
-          className="container"
-          style={{
-            display: 'grid',
-            gap: '36px',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            alignItems: 'start',
-          }}
-        >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            <article className="card" style={{ padding: '28px' }}>
-              <span className="eyebrow" style={{ marginBottom: '10px' }}>
-                Direct Email
-              </span>
-              <h2 className="h3" style={{ marginBottom: '8px' }}>
-                Sales &amp; Technical Enquiries
-              </h2>
-              <p className="body-md" style={{ marginBottom: '14px' }}>
-                Send technical specifications, BOQs, or turnkey scope requests to:
-              </p>
-              <a
-                href={`mailto:${COMPANY.email}`}
-                className="text-link"
-                style={{ fontSize: '16px' }}
-              >
-                <Mail size={18} strokeWidth={1.75} aria-hidden="true" />
-                {COMPANY.email}
-              </a>
-            </article>
-
-            <article className="card" style={{ padding: '28px' }}>
-              <span className="eyebrow" style={{ marginBottom: '10px' }}>
-                Regional Contacts
-              </span>
-              <h2 className="h3" style={{ marginBottom: '16px' }}>
-                Phone &amp; Regional References
-              </h2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-                {OFFICE_CONTACTS.map((office) => (
-                  <div
-                    key={office.id}
-                    style={{
-                      paddingBottom: '14px',
-                      borderBottom: '1px solid var(--color-border)',
-                    }}
-                  >
-                    <strong
-                      style={{
-                        display: 'block',
-                        fontSize: '15px',
-                        color: 'var(--color-ink)',
-                        marginBottom: '6px',
-                      }}
-                    >
-                      {office.region}
-                    </strong>
-                    <div
-                      style={{
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: '4px',
-                        fontSize: '14.5px',
-                        color: 'var(--color-body)',
-                      }}
-                    >
-                      <a
-                        href={office.phoneHref}
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '8px',
-                          minHeight: '36px',
-                          fontWeight: 600,
-                          color: 'var(--color-navy)',
-                        }}
-                      >
-                        <Phone size={15} strokeWidth={1.75} aria-hidden="true" />
-                        {office.phoneDisplay}
-                      </a>
-                      <span
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '8px',
-                        }}
-                      >
-                        <MapPin size={15} strokeWidth={1.75} aria-hidden="true" />
-                        {office.locationLabel}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <p
-                style={{
-                  marginTop: '14px',
-                  fontSize: '13px',
-                  color: 'var(--color-muted)',
-                  lineHeight: 1.5,
-                }}
-              >
-                Contact details above reflect the published company brochure.
-                Full street addresses are shared directly upon enquiry.
-              </p>
-            </article>
+      <section className="section">
+        <div className="container contact-layout">
+          <div className="contact-aside">
+            <RevealGroup as="ul" className="office-list">
+              {OFFICES.map((office) => (
+                <RevealItem as="li" key={office.id} className="office-card">
+                  <h2>{office.region}</h2>
+                  <a href={office.phoneHref}>
+                    <Phone size={16} aria-hidden="true" />
+                    {office.phoneDisplay}
+                  </a>
+                  <a href={`mailto:${COMPANY.email}`}>
+                    <Mail size={16} aria-hidden="true" />
+                    {COMPANY.email}
+                  </a>
+                  <a href={COMPANY.siteUrl}>
+                    <Globe size={16} aria-hidden="true" />
+                    {COMPANY.website}
+                  </a>
+                  <span>
+                    <MapPin size={16} aria-hidden="true" />
+                    {office.location}
+                  </span>
+                </RevealItem>
+              ))}
+            </RevealGroup>
           </div>
 
-          <article className="card" style={{ padding: 'clamp(24px, 3.5vw, 36px)' }}>
-            <span className="eyebrow" style={{ marginBottom: '10px' }}>
-              {API_BASE_URL ? 'Enquiry Form' : 'Enquiry Draft'}
-            </span>
-            <h2 className="h2" style={{ fontSize: '26px', marginBottom: '8px' }}>
-              {API_BASE_URL
-                ? 'Send an engineering enquiry'
-                : 'Prepare an email enquiry'}
-            </h2>
-            <p className="body-md" style={{ marginBottom: '24px' }}>
+          <Reveal className="form-card">
+            <h2 className="h3">{API_BASE_URL ? 'Send an enquiry' : 'Prepare an email enquiry'}</h2>
+            <p className="form-card__intro">
               {API_BASE_URL ? (
-                <>
-                  Share your project or equipment requirement below. Direct
-                  enquiries can also be emailed to{' '}
-                  <strong>{COMPANY.email}</strong>.
-                </>
+                <>Share your requirement below, or email us directly at <strong>{COMPANY.email}</strong>.</>
               ) : (
-                <>
-                  Submitting this form opens a prefilled draft in your email
-                  client addressed to <strong>{COMPANY.email}</strong>.
-                </>
+                <>This opens a prefilled email to <strong>{COMPANY.email}</strong> in your mail app.</>
               )}
             </p>
 
             <form className="form-grid" onSubmit={handleSubmit} noValidate>
-              {/* Hidden honeypot input for automated spam protection */}
-              <div
-                aria-hidden="true"
-                style={{
-                  position: 'absolute',
-                  left: '-10000px',
-                  width: '1px',
-                  height: '1px',
-                  overflow: 'hidden',
-                }}
-              >
+              <div className="honeypot" aria-hidden="true">
                 <label htmlFor="enquiry-website">Website</label>
                 <input
                   id="enquiry-website"
@@ -406,254 +255,103 @@ export function ContactPage() {
                 />
               </div>
 
-              <div className="form-row-2">
+              <div className="form-row">
                 <div className="form-field">
-                  <label htmlFor="enquiry-name" className="form-label">
-                    Name <span aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    id="enquiry-name"
-                    name="name"
-                    type="text"
-                    className="form-input"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    aria-invalid={Boolean(errors.name)}
-                    aria-describedby={errors.name ? 'error-name' : undefined}
-                    required
-                  />
-                  {errors.name && (
-                    <span id="error-name" className="form-error" role="alert">
-                      {errors.name}
-                    </span>
-                  )}
+                  <label htmlFor="enquiry-name">Name *</label>
+                  <input id="enquiry-name" name="name" type="text" autoComplete="name" value={name}
+                    onChange={(e) => setName(e.target.value)} required {...fieldProps('name')} />
+                  {fieldError('name')}
                 </div>
-
                 <div className="form-field">
-                  <label htmlFor="enquiry-company" className="form-label">
-                    Company {!API_BASE_URL && <span aria-hidden="true">*</span>}
-                  </label>
-                  <input
-                    id="enquiry-company"
-                    name="company"
-                    type="text"
-                    className="form-input"
-                    value={companyName}
-                    onChange={(e) => setCompanyName(e.target.value)}
-                    aria-invalid={Boolean(errors.company)}
-                    aria-describedby={errors.company ? 'error-company' : undefined}
-                    required={!API_BASE_URL}
-                  />
-                  {errors.company && (
-                    <span id="error-company" className="form-error" role="alert">
-                      {errors.company}
-                    </span>
-                  )}
+                  <label htmlFor="enquiry-company">Company{API_BASE_URL ? '' : ' *'}</label>
+                  <input id="enquiry-company" name="company" type="text" autoComplete="organization" value={companyName}
+                    onChange={(e) => setCompanyName(e.target.value)} required={!API_BASE_URL} {...fieldProps('company')} />
+                  {fieldError('company')}
                 </div>
               </div>
 
-              <div className="form-row-2">
+              <div className="form-row">
                 <div className="form-field">
-                  <label htmlFor="enquiry-email" className="form-label">
-                    Email <span aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    id="enquiry-email"
-                    name="email"
-                    type="email"
-                    className="form-input"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    aria-invalid={Boolean(errors.email)}
-                    aria-describedby={errors.email ? 'error-email' : undefined}
-                    required
-                  />
-                  {errors.email && (
-                    <span id="error-email" className="form-error" role="alert">
-                      {errors.email}
-                    </span>
-                  )}
+                  <label htmlFor="enquiry-email">Email *</label>
+                  <input id="enquiry-email" name="email" type="email" autoComplete="email" value={email}
+                    onChange={(e) => setEmail(e.target.value)} required {...fieldProps('email')} />
+                  {fieldError('email')}
                 </div>
-
                 <div className="form-field">
-                  <label htmlFor="enquiry-phone" className="form-label">
-                    Phone (optional)
-                  </label>
-                  <input
-                    id="enquiry-phone"
-                    name="phone"
-                    type="tel"
-                    className="form-input"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    aria-invalid={Boolean(errors.phone)}
-                    aria-describedby={errors.phone ? 'error-phone' : undefined}
-                  />
-                  {errors.phone && (
-                    <span id="error-phone" className="form-error" role="alert">
-                      {errors.phone}
-                    </span>
-                  )}
+                  <label htmlFor="enquiry-phone">Phone</label>
+                  <input id="enquiry-phone" name="phone" type="tel" autoComplete="tel" value={phone}
+                    onChange={(e) => setPhone(e.target.value)} {...fieldProps('phone')} />
+                  {fieldError('phone')}
                 </div>
               </div>
 
               <div className="form-field">
-                <label htmlFor="enquiry-interest" className="form-label">
-                  Area of Interest
-                </label>
-                <select
-                  id="enquiry-interest"
-                  name="interest"
-                  className="form-select"
-                  value={interest}
-                  onChange={(e) => setInterest(e.target.value)}
-                >
-                  {INTEREST_OPTIONS.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
+                <label htmlFor="enquiry-interest">Area of interest</label>
+                <select id="enquiry-interest" name="interest" value={interest}
+                  onChange={(e) => setInterest(e.target.value as EnquiryInterest)}>
+                  {ENQUIRY_INTERESTS.map((option) => (
+                    <option key={option} value={option}>{option}</option>
                   ))}
                 </select>
               </div>
 
               <div className="form-field">
-                <label htmlFor="enquiry-message" className="form-label">
-                  Requirement Details <span aria-hidden="true">*</span>
-                </label>
-                <textarea
-                  id="enquiry-message"
-                  name="message"
-                  className="form-textarea"
-                  placeholder="Briefly describe your plant application, equipment category, or project scope..."
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  aria-invalid={Boolean(errors.message)}
-                  aria-describedby={errors.message ? 'error-message' : undefined}
-                  required
-                />
-                {errors.message && (
-                  <span id="error-message" className="form-error" role="alert">
-                    {errors.message}
-                  </span>
-                )}
+                <label htmlFor="enquiry-message">Requirement details *</label>
+                <textarea id="enquiry-message" name="message" rows={5} value={message}
+                  placeholder="Plant application, equipment list or project scope"
+                  onChange={(e) => setMessage(e.target.value)} required {...fieldProps('message')} />
+                {fieldError('message')}
               </div>
 
               {API_BASE_URL && (
                 <div className="form-field">
-                  <label
-                    htmlFor="enquiry-consent"
-                    style={{
-                      display: 'flex',
-                      alignItems: 'flex-start',
-                      gap: '10px',
-                      fontSize: '14px',
-                      lineHeight: 1.5,
-                      color: 'var(--color-body)',
-                      cursor: 'pointer',
-                    }}
-                  >
-                    <input
-                      id="enquiry-consent"
-                      name="privacy_consent"
-                      type="checkbox"
-                      checked={privacyConsent}
-                      onChange={(e) => setPrivacyConsent(e.target.checked)}
-                      aria-invalid={Boolean(errors.privacyConsent)}
-                      aria-describedby={
-                        errors.privacyConsent ? 'error-consent' : undefined
-                      }
-                      style={{
-                        width: '18px',
-                        height: '18px',
-                        marginTop: '3px',
-                        accentColor: 'var(--color-navy)',
-                        flexShrink: 0,
-                      }}
-                    />
-                    <span>
-                      I consent to ABHYSHIV Engineering &amp; Projects Pvt. Ltd.
-                      using these details to respond to this engineering enquiry.
-                    </span>
+                  <label htmlFor="enquiry-consent" className="form-check">
+                    <input id="enquiry-consent" name="privacy_consent" type="checkbox" checked={privacyConsent}
+                      onChange={(e) => setPrivacyConsent(e.target.checked)} {...fieldProps('privacyConsent')} />
+                    <span>I consent to {COMPANY.legalName} using these details to respond to my enquiry.</span>
                   </label>
-                  {errors.privacyConsent && (
-                    <span id="error-consent" className="form-error" role="alert">
-                      {errors.privacyConsent}
-                    </span>
-                  )}
+                  {fieldError('privacyConsent')}
                 </div>
               )}
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-                <button
-                  type="submit"
-                  className="btn btn--primary"
-                  disabled={isSubmitting}
-                >
-                  {API_BASE_URL ? (
-                    <>
-                      <Send size={16} strokeWidth={1.75} aria-hidden="true" />
-                      {isSubmitting ? 'Submitting...' : 'Submit Enquiry'}
-                    </>
-                  ) : (
-                    <>
-                      <Mail size={16} strokeWidth={1.75} aria-hidden="true" />
-                      Open in Email Client
-                    </>
-                  )}
+              <div className="form-actions">
+                <button type="submit" className="btn btn--primary" disabled={isSubmitting}>
+                  {API_BASE_URL ? <Send size={16} aria-hidden="true" /> : <Mail size={16} aria-hidden="true" />}
+                  {API_BASE_URL ? (isSubmitting ? 'Sending…' : 'Send enquiry') : 'Open in email app'}
                 </button>
-                <button
-                  type="button"
-                  className="btn btn--secondary"
-                  onClick={handleCopyDraft}
-                  disabled={isSubmitting}
-                >
-                  {copied ? (
-                    <>
-                      <Check size={16} strokeWidth={1.75} aria-hidden="true" />
-                      Draft Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={16} strokeWidth={1.75} aria-hidden="true" />
-                      Copy Enquiry Text
-                    </>
-                  )}
+                <button type="button" className="btn btn--secondary" onClick={handleCopyDraft} disabled={isSubmitting}>
+                  {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+                  {copied ? 'Copied' : 'Copy enquiry text'}
                 </button>
               </div>
 
-              {apiSuccess && (
-                <div className="form-notice" role="status">
-                  <strong>{apiSuccess.message}</strong> Reference ID:{' '}
-                  <code>{apiSuccess.id}</code>.
-                </div>
-              )}
-
-              {apiError && (
-                <div
-                  className="form-notice"
-                  role="alert"
-                  style={{ borderColor: '#b42318', color: '#7a271a' }}
-                >
-                  {apiError}
-                </div>
-              )}
-
-              {draftReady && (
-                <div className="form-notice" role="status">
-                  Your enquiry is prepared for <strong>{COMPANY.email}</strong>.
-                  If your email app did not open automatically, use{' '}
-                  <strong>Copy Enquiry Text</strong> or email{' '}
-                  <a
-                    href={`mailto:${COMPANY.email}`}
-                    style={{ textDecoration: 'underline', fontWeight: 600 }}
+              <AnimatePresence>
+                {(success || apiError || draftReady) && (
+                  <motion.div
+                    key={success ? 'ok' : apiError ? 'err' : 'draft'}
+                    className={`form-notice ${apiError ? 'form-notice--error' : ''}`}
+                    role={apiError ? 'alert' : 'status'}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
                   >
-                    {COMPANY.email}
-                  </a>{' '}
-                  directly.
-                </div>
-              )}
+                    {success && (
+                      <>
+                        <strong>{success.message}</strong> Reference: <code>{success.id}</code>
+                      </>
+                    )}
+                    {apiError}
+                    {!success && !apiError && draftReady && (
+                      <>
+                        Your enquiry is ready for <strong>{COMPANY.email}</strong>. If your mail app did not open,
+                        use <strong>Copy enquiry text</strong> and paste it into an email.
+                      </>
+                    )}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </form>
-          </article>
+          </Reveal>
         </div>
       </section>
     </>

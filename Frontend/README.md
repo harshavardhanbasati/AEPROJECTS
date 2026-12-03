@@ -1,32 +1,32 @@
-# React + TypeScript + Vite
+# ABHYSHIV Engineering & Projects — website (aeprojects.in)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React 19 + TypeScript + Vite. Content follows the company brochure; see `DECISIONS.md`.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev       # local development
+npm run build     # type-check and production build to dist/
+npm run lint
+npm run preview   # serve the production build
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Set `VITE_API_BASE_URL` (see `.env.example`) to send the contact form to the FastAPI backend in `../backend`.
+Without it, the form prepares an email to sales@aeprojects.in instead.
+
+## Where things are
+
+| Path | What |
+|---|---|
+| `src/data/site.ts` | All website text, lists, offices and enquiry categories (from the brochure) |
+| `src/pages/` | Home, About Us, Laboratory Equipment, Online Analyzers, Turnkey Projects, Contact Us, 404 |
+| `src/components/motion/` | `Reveal` (scroll reveal with a slight 3D fold) and `Tilt3D` (pointer-following 3D tilt) |
+| `src/components/ui/GearVideo.tsx` | Home hero: looping video inside a layered 3D gear |
+| `public/brand/` | Logo SVGs rebuilt from the brochure, link-preview image, app icon |
+| `public/images/brochure/` | Photographs cropped from the brochure |
+| `public/media/` | Hero video loop (WebM + MP4) and poster |
+
+## Motion
+
+Animation uses the `motion` library and CSS 3D transforms only (no WebGL), to keep the site light.
+Everything respects the visitor's "reduce motion" setting; the pointer tilt only runs on mouse/trackpad
+devices, and the hero video only plays while visible and has a pause button.

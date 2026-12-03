@@ -17,7 +17,7 @@ def _valid_payload(**overrides: object) -> dict[str, object]:
         'company': 'Example Industries',
         'email': 'asha@example.com',
         'phone': '+91 09876543210',
-        'area_of_interest': 'Instrumentation & Calibration',
+        'area_of_interest': 'Industrial Instrumentation & Calibration',
         'message': 'We need an instrumentation and calibration solution for our facility.',
         'privacy_consent': True,
         'source_page': '/contact',
@@ -158,3 +158,18 @@ def test_rate_limiting_returns_429_at_threshold(client: TestClient) -> None:
     limited = client.post('/api/v1/enquiries', json=_valid_payload())
     assert limited.status_code == 429
     assert limited.json()['error']['code'] == 'rate_limit_exceeded'
+
+
+def test_enquiry_categories_match_frontend() -> None:
+    """The form's category list and the API enum must stay identical."""
+    import re
+    from pathlib import Path
+
+    from app.schemas.enquiry import AreaOfInterest
+
+    site_ts = Path(__file__).resolve().parents[2] / 'Frontend' / 'src' / 'data' / 'site.ts'
+    source = site_ts.read_text(encoding='utf-8')
+    block = re.search(r'ENQUIRY_INTERESTS = \[(.*?)\] as const', source, re.S)
+    assert block is not None
+    frontend = re.findall(r"'([^']+)'", block.group(1))
+    assert frontend == [item.value for item in AreaOfInterest]
