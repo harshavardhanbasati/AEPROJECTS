@@ -6,7 +6,7 @@ import { Tilt3D } from '../components/motion/Tilt3D';
 import { BannerTitle, SideTag } from '../components/ui/BannerTitle';
 import { BrandStrip } from '../components/ui/BrandStrip';
 import { Button } from '../components/ui/Button';
-import { GearVideo } from '../components/ui/GearVideo';
+import { HeroGear } from '../components/ui/HeroGear';
 import { ContactBand } from '../components/ui/ContactBand';
 import {
   ABOUT,
@@ -59,7 +59,7 @@ export function HomePage() {
             </motion.div>
           </motion.div>
           <div className="hero__visual">
-            <GearVideo />
+            <HeroGear />
           </div>
         </div>
       </section>

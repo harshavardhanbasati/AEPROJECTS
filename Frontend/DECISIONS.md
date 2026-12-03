@@ -21,7 +21,7 @@ This document records factual confirmations pending before final production laun
 
 ## 1b. Gradient Refresh and New Imagery (December 2026)
 - **Imagery:** the brochure photographs (re-photographed print) were too low quality. They are replaced by AI-generated illustrative photographs in `public/images/photos/` (no people, text or brand names). They are representative, not the company's own installations; swap in real project photos when available.
-- **Hero video:** rebuilt from six of the new images (720x720, 19 s, WebM + MP4, poster).
+- **Hero:** the compressed hero video and its 3D sway were replaced by six full-resolution photographs crossfading inside the logo gear (gentle zoom, slow gear turn, soft float). No play/pause button by request; slides only advance while the hero is visible and stay still for reduced-motion visitors.
 - **Look:** brand navy and yellow kept, but set as gradients: navy-to-indigo hero, sections and footer; yellow-to-amber buttons and accents; gradient-filled headings with a short accent bar replace the flat yellow banner bands; glass chips replace the vertical photo labels; 18px radii and softer shadows. Motion is unchanged and still respects reduced-motion preferences.
 
 - **Logo:** replaced with the client-supplied logo (gear + A/S monogram), traced to SVG with yellow-to-amber and navy gradients. A colour smear at the bottom-right of the supplied image was cleaned up during tracing. Favicon, touch icon and share image regenerated.
